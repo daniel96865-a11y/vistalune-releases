@@ -8,15 +8,19 @@ Live-TV, Filme und Serien aus deinen eigenen IPTV-Quellen.
 
 **[Handy & Tablet herunterladen](https://github.com/daniel96865-a11y/vistalune-releases/releases/latest/download/Vistalune-Handy.apk)**　 ·　 **[Android TV & Google TV herunterladen](https://github.com/daniel96865-a11y/vistalune-releases/releases/latest/download/Vistalune-Android-TV.apk)**
 
-[Versionshinweise zu 0.9.46](https://github.com/daniel96865-a11y/vistalune-releases/releases/tag/v0.9.46) · [Alle Versionen](https://github.com/daniel96865-a11y/vistalune-releases/releases)
+[Versionshinweise zu 0.9.47](https://github.com/daniel96865-a11y/vistalune-releases/releases/tag/v0.9.47) · [Alle Versionen](https://github.com/daniel96865-a11y/vistalune-releases/releases)
 
 </div>
+
+## Live-TV in Version 0.9.47
+
+Im Standardprofil startet Live-TV mit einer Sekunde Startpuffer. Bei gespeicherten Xtream-Listen einmal die Inhalte neu laden. Wenn der Anbieter TS und HLS freigibt und der Start hängen bleibt, probiert die App im Standardprofil nach etwa acht Sekunden das andere Format. Unter **Bild** kannst du beide Formate einzeln testen und siehst, wie viele Daten der Player empfangen und wie viel Spielzeit er gepuffert hat.
 
 ## Was läuft heute Abend?
 
 Öffne **TV-Plan** und wähle **20:15**. Die TV-Zeitschrift zeigt dir, was heute zur Hauptsendezeit auf deinen Sendern läuft. Mit **Jetzt** kommst du zurück zum laufenden Programm.
 
-| Das möchtest du tun | So geht’s in Vistalune 0.9.46 |
+| Das möchtest du tun | So geht’s in Vistalune 0.9.47 |
 | --- | --- |
 | Einen Titel finden | Öffne **Suche**. Die Gesamtsuche durchsucht Sender, Filme, Serien und das geladene TV-Programm für die nächsten 48 Stunden. |
 | Beim Fernsehen umschalten | Öffne im Live-Player **≡** am Handy oder **Favoriten** am TV. Das Bild läuft weiter. Ohne Favoriten zeigt die Leiste alle verfügbaren Sender. |
@@ -40,7 +44,7 @@ Die früheren Dateinamen mit „kanalblick“ bleiben für ältere Update-Links 
 <details>
 <summary>Frühere Oberfläche auf Handy und TV ansehen · Version 0.9.34</summary>
 
-Die folgenden Aufnahmen zeigen Beispieldaten im Emulator. Die Oberfläche von 0.9.46 weicht davon ab.
+Die folgenden Aufnahmen zeigen Beispieldaten im Emulator. Die Oberfläche von 0.9.47 weicht davon ab.
 
 **Android-Handy · Live-TV im Farbschema Schwarz-Weiß**
 
