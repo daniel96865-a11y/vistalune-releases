@@ -1,0 +1,15 @@
+{
+  "versionCode": 58,
+  "versionName": "0.9.48",
+  "changes": [
+    "Bei älteren Xtream-Listen prüft Vistalune im Hintergrund, welche Streamformate der Anbieter freigibt. Du musst die Liste dafür nicht mehr manuell neu laden.",
+    "Gibt der Anbieter TS und HLS frei, stehen der automatische Formatwechsel und beide Testtasten unter „Bild“ auch bei älteren Listen zur Verfügung.",
+    "Ist die Abfrage nicht möglich, bleibt die gespeicherte Liste erhalten. Vistalune versucht es beim nächsten Start erneut."
+  ],
+  "phone": {
+    "sha256": "5d379e244c393335dd5eb7bc42a3ffb6051cc506b6059b19a10bb9f5d5d304d2"
+  },
+  "tv": {
+    "sha256": "342ec0501858dab3c02a1708b8287279c4856c4aa8661cb1827c331a7cd31be1"
+  }
+}

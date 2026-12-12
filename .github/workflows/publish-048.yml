@@ -1,0 +1,61 @@
+name: Vistalune 0.9.48 veröffentlichen
+on:
+  push:
+    branches: [publish/v0.9.48]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Paketnamen, Versionen, Signaturen und Prüfsummen abgleichen
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          jq -e '.versionCode == 58 and .versionName == "0.9.48"' kanalblick-update.json
+          for flavor in phone tv; do
+            name=Vistalune-Handy.apk
+            pkg=de.dgstudios.kanalblick
+            if [[ "$flavor" == tv ]]; then name=Vistalune-Android-TV.apk; pkg="$pkg.tv"; fi
+            echo "$(jq -r ".$flavor.sha256" kanalblick-update.json)  $name" | sha256sum -c -
+            "$tools/aapt" dump badging "$name" > "$flavor.info"
+            head -1 "$flavor.info" | grep -F "package: name='$pkg' versionCode='58' versionName='0.9.48'"
+            "$tools/apksigner" verify --print-certs "$name" > "$flavor.cert"
+            grep -Fx 'Signer #1 certificate SHA-256 digest: 2c53dae7eea373bd04976c890008f97f52c54f49be24bd6f61de65714337d2df' "$flavor.cert"
+          done
+      - name: Update mit bisherigen Dateinamen bereitstellen
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/releases/latest --jq .tag_name)" = v0.9.47
+          gh release download v0.9.47 -p kanalblick-ffmpeg-quellcode.zip
+          unzip -tq kanalblick-ffmpeg-quellcode.zip
+          cp Vistalune-Handy.apk kanalblick-handy.apk
+          cp Vistalune-Android-TV.apk kanalblick-android-tv.apk
+          jq -r '.changes[] | "- " + .' kanalblick-update.json > notes.md
+          echo >> notes.md
+          echo '**Download**' >> notes.md
+          echo >> notes.md
+          echo '[Handy und Tablet](https://github.com/daniel96865-a11y/vistalune-releases/releases/download/v0.9.48/Vistalune-Handy.apk) · [Android TV und Google TV](https://github.com/daniel96865-a11y/vistalune-releases/releases/download/v0.9.48/Vistalune-Android-TV.apk)' >> notes.md
+          echo >> notes.md
+          echo 'Die separate Player-Test-App hat einen eigenen Paketnamen.' >> notes.md
+          gh release create v0.9.48 --target 33395da6ff5b113f94aa757fb54ffed44732b05c --draft --title 'Vistalune 0.9.48 – Automatische Formatprüfung für gespeicherte Xtream-Listen' --notes-file notes.md *.apk kanalblick-update.json kanalblick-ffmpeg-quellcode.zip
+          test "$(gh release view v0.9.48 --json assets --jq '.assets | length')" = 6
+          gh release edit v0.9.48 --draft=false --latest
+          gh api repos/$GITHUB_REPOSITORY/releases/latest --jq .tag_name | grep -Fx v0.9.48
+          mkdir check
+          gh release download v0.9.48 -D check
+          for f in *.apk kanalblick-update.json kanalblick-ffmpeg-quellcode.zip; do cmp "$f" "check/$f"; done
+          echo 'Alle sechs veröffentlichten Dateien stimmen überein.'
+          for f in kanalblick-update.json Vistalune-Handy.apk Vistalune-Android-TV.apk; do
+            curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/$f" -o check/latest
+            cmp "$f" check/latest
+          done
+          echo 'Update-Feed und beide Direktdownloads geprüft.'
