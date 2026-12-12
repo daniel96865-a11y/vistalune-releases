@@ -1,0 +1,16 @@
+{
+  "versionCode": 57,
+  "versionName": "0.9.47",
+  "changes": [
+    "Live-TV startet im Standardprofil mit einer Sekunde Startpuffer statt vier.",
+    "Wenn Xtream beide Formate freigibt, probiert Vistalune bei einem hängenden Start im Standardprofil nach etwa acht Sekunden das andere Format.",
+    "Unter Bild kannst du TS und HLS direkt testen und die empfangene Datenmenge sowie den Puffer ablesen.",
+    "Die Erkennung von MPEG-TS wurde verbessert. Bei dauerhaftem Laden wird der Startversuch im Standardprofil nach etwa 40 Sekunden beendet."
+  ],
+  "tv": {
+    "sha256": "109ff38869aacf37c46bcc9794eec28200ebc74a16b48d77a349368c1a90b03f"
+  },
+  "phone": {
+    "sha256": "9ae5dec289e4b8e7b0928fa25ede26cec0252aeda66161207f011f1b470aaea2"
+  }
+}
