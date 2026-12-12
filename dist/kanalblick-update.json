@@ -1,0 +1,15 @@
+{
+  "versionCode": 59,
+  "versionName": "0.9.49",
+  "changes": [
+    "Die Einstellungen sind jetzt in fünf Gruppen mit eigenen Symbolen gegliedert.",
+    "Auf dem Handy klappst du die Gruppen auf. Auf Android TV stehen Menü und Details nebeneinander.",
+    "Alle anderen Bereiche bleiben unverändert."
+  ],
+  "phone": {
+    "sha256": "3506ac70d1b361babc4f88355c24e044f64c64b0ca4c35125d08d92c051737eb"
+  },
+  "tv": {
+    "sha256": "3ac1a764f56802111c914b6eb7477a11de0803db53658d43840ca7981867d02b"
+  }
+}
